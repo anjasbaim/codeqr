@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 50%, #1a4731 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo:hover {
+            transform: scale(1.05);
+        }
+
+        .description {
+            color: white;
+            margin-top: 25px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-title {
+            color: white;
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Lightbox untuk memperbesar foto */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .close-btn:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .photo {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FOTO</h1>
+        
+        <div class="photo-container">
+            <div class="photo-frame">
+                <img src="img/banga.jpeg" alt="Sample Photo"  class="photo" onclick="openLightbox(this)">
+            </div>
+            <div class="photo-title">BATH HOUSE BANGA</div>
+        </div>
+        
+        <div class="description">
+            <p><strong>1. PEGUNUNGAN</strong><br>
+            Makna : Melambangkan kekuatan, keteguhan, dan keagungan alam.<br>
+            Relevansi lokal : menunjukkan bahwa lokasi Pemandian Alam Banga dikelilingi atau berada dekat dengan daerah pegunungan atau dataran tinggi.</p>
+            
+            <p><strong>2. MATA AIR</strong><br>
+            Makna : Simbol kesegaran, ketenangan, dan kehidupan.<br>
+            Relevansi : menekankan konsep utama "Bath House" atau pemandian yang identik dengan air bersih dan alami.</p>
+            
+            <p><strong>3. HUTAN DAN POHON BANGA</strong><br>
+            Makna : Simbol kehidupan - tempat tinggal bagi/atau tumbuhan dan hewan.<br>
+            variasaan alam : bagian dari alam budaya dan kearifan lokal, bagi kebudayaan masyarakat lokal.<br>
+            Relevansi : Memberikan kesan bahwa tempat ini berada di alam terbuka dan masih asri, sangat cocok untuk relaksasi dan terapi alam.</p>
+            
+            <p><strong>4. BEBATUAN</strong><br>
+            Makna: Stabilitas dan keteguhan. Relevansi: Batu sering diasosiasikan dengan elemen penting dalam pemandian tradisional baik untuk estetika maupun terapi panas dingin.</p>
+            
+            <p><strong>5. WARNA DOMINAN (Hijau Tua)</strong><br>
+            Makna : Kesejukan, ketenangan, dan kedamaian. Relevansi: Mendukung kesan relaksasi dan ekowisata.</p>
+            
+            <p><strong>6. TEKS "BATH HOUSE BANGA" DAN "DESA GATTARENG TOA"</strong><br>
+            Makna : Identitas jelas akan nama dan lokasi, memperkuat branding lokal dan promosi.</p>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        function openLightbox(img) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightbox.style.display = 'flex';
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+        }
+
+        // Close lightbox when pressing ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
